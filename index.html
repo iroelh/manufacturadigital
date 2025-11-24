@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Laboratorio de Manufactura Digital – UNAM</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    :root {
+      --azul-unam: #003366;
+      --oro-unam: #ffcc00;
+      --negro: #000000;
+      --gris-fondo: #f4f4f6;
+      --gris-texto: #333333;
+      --azul-suave: #1f4f7f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, sans-serif;
+      background-color: var(--gris-fondo);
+      color: var(--gris-texto);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(90deg, var(--azul-unam), var(--azul-suave));
+      color: white;
+      padding: 1.5rem 2rem;
+      border-bottom: 4px solid var(--oro-unam);
+    }
+
+    .marca-unam {
+      font-size: 1.1rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .titulo-sitio {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-top: 0.4rem;
+    }
+
+    .subtitulo-sitio {
+      font-size: 1rem;
+      margin-top: 0.2rem;
+      opacity: 0.95;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem 3rem;
+    }
+
+    .hero {
+      background-color: white;
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+      border: 1px solid #dde1e7;
+    }
+
+    .hero-titulo {
+      font-size: 1.9rem;
+      color: var(--azul-unam);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-texto {
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .tab {
+      flex: 1 1 220px;
+      border-radius: 0.9rem;
+      padding: 1.2rem 1rem;
+      border: 2px solid var(--azul-unam);
+      background-color: #ffffff;
+      text-decoration: none;
+      color: var(--gris-texto);
+      transition: transform 0.15s ease, box-shadow 0.15s ease,
+        background-color 0.15s ease, border-color 0.15s ease;
+      font-size: 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-height: 120px;
+    }
+
+    .tab strong {
+      font-size: 1.1rem;
+      color: var(--azul-unam);
+    }
+
+    .tab span {
+      font-size: 0.95rem;
+    }
+
+    .tab--oro {
+      border-color: var(--oro-unam);
+    }
+
+    .tab--pdf {
+      border-color: var(--negro);
+      background-color: #111111;
+      color: #f7f7f7;
+    }
+
+    .tab--pdf strong {
+      color: var(--oro-unam);
+    }
+
+    .tab:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
+      background-color: #f9fafc;
+    }
+
+    .tab--pdf:hover {
+      background-color: #000000;
+    }
+
+    .creditos {
+      margin-top: 2rem;
+      font-size: 0.95rem;
+      color: #555555;
+      border-top: 1px solid #d3d7dd;
+      padding-top: 1rem;
+    }
+
+    .creditos strong {
+      color: var(--azul-unam);
+    }
+
+    .nota {
+      font-size: 0.9rem;
+      margin-top: 0.25rem;
+      color: #777777;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      padding: 1.5rem 1rem 2rem;
+      color: #666666;
+    }
+
+    footer span {
+      color: var(--azul-unam);
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 1.2rem 1.2rem;
+      }
+
+      .titulo-sitio {
+        font-size: 1.5rem;
+      }
+
+      main {
+        margin-top: 1.5rem;
+      }
+
+      .hero {
+        padding: 1.5rem;
+      }
+
+      .hero-titulo {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="marca-unam">
+      Universidad Nacional Autónoma de México · Facultad de Arquitectura
+    </div>
+    <div class="titulo-sitio">
+      Laboratorio de Manufactura Digital
+    </div>
+    <div class="subtitulo-sitio">
+      Posgrado en Diseño Industrial · UNAM
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 class="hero-titulo">Sitio de llegada del curso de Manufactura Digital</h1>
+      <p class="hero-texto">
+        Este sitio concentra el material docente y de apoyo para el estudio de la manufactura
+        aditiva y sustractiva en el Posgrado en Diseño Industrial de la UNAM. Aquí encontrarás
+        contenidos, guías y recursos descargables organizados por tipo de proceso.
+      </p>
+
+      <div class="tabs">
+        <!-- Botón 1: Manufactura Aditiva -->
+        <a class="tab" href="manufactura-aditiva.html">
+          <strong>Manufactura Aditiva</strong>
+          <span>Impresión 3D y procesos de adición de material para el desarrollo de
+            prototipos y modelos.</span>
+        </a>
+
+        <!-- Botón 2: Manufactura Sustractiva -->
+        <a class="tab tab--oro" href="manufactura-sustractiva.html">
+          <strong>Manufactura Sustractiva</strong>
+          <span>Corte, fresado, desbaste y técnicas de remoción de material
+            aplicadas al diseño y la fabricación.</span>
+        </a>
+
+        <!-- Botón 3: PDF del curso (ajustar href cuando tengas el documento) -->
+        <a class="tab tab--pdf" href="curso-manufactura-digital.pdf" target="_blank" rel="noopener">
+          <strong>Programa completo del curso (PDF)</strong>
+          <span>Descarga el documento con la información general, contenidos,
+            calendario y criterios de evaluación.</span>
+        </a>
+      </div>
+
+      <div class="creditos">
+        Elaborado para el <strong>Posgrado en Diseño Industrial</strong> de la UNAM.<br>
+        Créditos académicos: <strong>Dr. Iroel Heredia</strong>.
+        <p class="nota">
+          Nota: el enlace al PDF puede actualizarse cuando se cuente con la versión final del
+          documento del curso.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Laboratorio de Manufactura Digital · <span>Posgrado en Diseño Industrial    2025-2026</span> · UNAM
+    </p>
+  </footer>
+</body>
+</html>

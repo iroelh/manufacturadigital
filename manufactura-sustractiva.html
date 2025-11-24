@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Manufactura Sustractiva – Laboratorio de Manufactura Digital UNAM</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    :root {
+      --azul-unam: #003366;
+      --oro-unam: #ffcc00;
+      --negro: #000000;
+      --gris-fondo: #f4f4f6;
+      --gris-texto: #333333;
+      --azul-suave: #1f4f7f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, sans-serif;
+      background-color: var(--gris-fondo);
+      color: var(--gris-texto);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(90deg, var(--azul-unam), var(--azul-suave));
+      color: white;
+      padding: 1.5rem 2rem 1rem;
+      border-bottom: 4px solid var(--oro-unam);
+    }
+
+    .marca-unam {
+      font-size: 1.1rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .titulo-sitio {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-top: 0.4rem;
+    }
+
+    .subtitulo-sitio {
+      font-size: 1rem;
+      margin-top: 0.2rem;
+      opacity: 0.95;
+    }
+
+    nav {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-size: 0.95rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      color: white;
+      opacity: 0.9;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    nav a:hover {
+      background-color: rgba(0, 0, 0, 0.18);
+      opacity: 1;
+    }
+
+    nav a.activo {
+      background-color: var(--oro-unam);
+      color: var(--negro);
+      border-color: var(--oro-unam);
+      font-weight: 600;
+      opacity: 1;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem 3rem;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 1rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+      border: 1px solid #dde1e7;
+    }
+
+    h1, h2, h3 {
+      color: var(--azul-unam);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin-top: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      margin-top: 0.5rem;
+    }
+
+    p {
+      font-size: 1.02rem;
+      margin-bottom: 0.8rem;
+    }
+
+    ul {
+      margin: 0.5rem 0 1rem 1.3rem;
+      font-size: 1.02rem;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background-color: #e6edf7;
+      color: var(--azul-unam);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 2fr 1.5fr;
+      gap: 1.5rem;
+      align-items: flex-start;
+      margin-top: 1rem;
+    }
+
+    .media-box {
+      background-color: #f7f8fb;
+      border-radius: 0.9rem;
+      padding: 1rem;
+      border: 1px solid #e0e4ec;
+    }
+
+    .media-box img {
+      max-width: 100%;
+      border-radius: 0.8rem;
+      display: block;
+    }
+
+    .media-caption {
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+      color: #555555;
+    }
+
+    .nota {
+      font-size: 0.9rem;
+      color: #777777;
+      margin-top: 0.4rem;
+    }
+
+    .resaltado {
+      background-color: #fffbe6;
+      border-left: 4px solid var(--oro-unam);
+      padding: 0.6rem 0.9rem;
+      border-radius: 0.4rem;
+      font-size: 0.97rem;
+      margin-top: 0.6rem;
+    }
+
+    /* Tarjetas de video que abren YouTube */
+    .video-link-card {
+      background-color: #f7f8fb;
+      border-radius: 0.9rem;
+      padding: 1rem;
+      border: 1px solid #e0e4ec;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .video-link-thumbnail {
+      position: relative;
+      border-radius: 0.8rem;
+      overflow: hidden;
+      display: block;
+    }
+
+    .video-link-thumbnail img {
+      width: 100%;
+      display: block;
+    }
+
+    .video-link-play {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: white;
+      text-shadow: 0 0 12px rgba(0,0,0,0.8);
+    }
+
+    .video-link-play::before {
+      content: "▶";
+    }
+
+    .video-link-body h4 {
+      font-size: 1.05rem;
+      color: var(--azul-unam);
+      margin-bottom: 0.25rem;
+    }
+
+    .video-link-body p {
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .video-link-button {
+      align-self: flex-start;
+      text-decoration: none;
+      font-size: 0.95rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--azul-unam);
+      color: var(--azul-unam);
+      background-color: #ffffff;
+      font-weight: 600;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .video-link-button:hover {
+      background-color: var(--azul-unam);
+      color: #ffffff;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      padding: 1.5rem 1rem 2rem;
+      color: #666666;
+    }
+
+    footer span {
+      color: var(--azul-unam);
+      font-weight: 600;
+    }
+
+    @media (max-width: 840px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 1.2rem 1.2rem 0.8rem;
+      }
+
+      .titulo-sitio {
+        font-size: 1.6rem;
+      }
+
+      main {
+        margin-top: 1.5rem;
+      }
+
+      .card {
+        padding: 1.5rem;
+      }
+
+      h1 {
+        font-size: 1.6rem;
+      }
+
+      h2 {
+        font-size: 1.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="marca-unam">
+      Universidad Nacional Autónoma de México · Facultad de Arquitectura
+    </div>
+    <div class="titulo-sitio">
+      Laboratorio de Manufactura Digital
+    </div>
+    <div class="subtitulo-sitio">
+      Posgrado en Diseño Industrial · UNAM
+    </div>
+
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="manufactura-aditiva.html">Manufactura Aditiva</a>
+      <a href="manufactura-sustractiva.html" class="activo">Manufactura Sustractiva</a>
+      <a href="curso-manufactura-digital.pdf" target="_blank" rel="noopener">Programa del curso (PDF)</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- INTRODUCCIÓN -->
+    <section class="card">
+      <span class="badge">Fundamentos</span>
+      <h1>Manufactura sustractiva</h1>
+      <p>
+        La <strong>manufactura sustractiva</strong> reúne los procesos de fabricación en los que
+        una pieza se obtiene removiendo material de un bloque inicial mediante corte, perforado,
+        fresado, torneado u otros métodos. En lugar de “construir” capa por capa (como en la
+        manufactura aditiva), la manufactura sustractiva <strong>desbasta, recorta o vacía</strong>
+        un volumen hasta obtener la geometría deseada.
+      </p>
+      <p>
+        De forma tradicional, estos procesos se realizan mediante máquinas como
+        <em>tornos</em>, <em>fresadoras</em>, <em>taladros de columna</em> o <em>sierras de banco</em>.
+        En su versión contemporánea, se integran a sistemas de <strong>control numérico computarizado (CNC)</strong>,
+        lo que permite automatizar el movimiento de las herramientas y trabajar con geometrías
+        mucho más complejas.
+      </p>
+      <p>
+        En el laboratorio nos enfocamos en la <strong>manufactura sustractiva digital</strong>, con énfasis en:
+      </p>
+      <ul>
+        <li><strong>Corte láser de CO₂</strong> para materiales no metálicos.</li>
+        <li><strong>Router CNC de 2.5 ejes</strong> para desbaste, corte y vaciado en láminas y tableros.</li>
+      </ul>
+      <div class="resaltado">
+        El objetivo del curso es que la comunidad del Posgrado en Diseño Industrial comprenda no solo
+        “cómo mandar a cortar”, sino <strong>cómo diseñar pensando en el proceso sustractivo</strong>:
+        material, espesor, tolerancias, sujeción de la pieza y optimización del tiempo de máquina.
+      </div>
+    </section>
+
+    <!-- CORTE LÁSER DE CO2 -->
+    <section class="card">
+      <span class="badge">Tecnología CNC</span>
+      <h2>Corte láser de CO₂</h2>
+      <p>
+        El <strong>corte láser de CO₂</strong> utiliza un haz de luz de alta intensidad generado por un
+        tubo de dióxido de carbono excitado eléctricamente. Este haz se focaliza mediante óptica
+        y se dirige sobre una lámina de material, donde <strong>vaporiza o quema una línea muy fina</strong>.
+        La máquina se mueve siguiendo trazos vectoriales para generar cortes limpios y precisos.
+      </p>
+      <p>
+        En el laboratorio se suelen trabajar materiales como:
+      </p>
+      <ul>
+        <li>MDF y triplay de bajo espesor.</li>
+        <li>Cartón gris, caple o cartón reciclado.</li>
+        <li>Acrílico (PMMA) transparente, opalino o de color.</li>
+        <li>Algunos textiles y piel natural (según pruebas previas y parámetros de seguridad).</li>
+      </ul>
+
+      <div class="grid-2">
+        <div>
+          <h3>Preparación de archivos para corte láser</h3>
+          <p>
+            Para aprovechar la precisión del láser y evitar errores en el laboratorio, los
+            archivos de corte deben prepararse siguiendo una serie de reglas básicas:
+          </p>
+          <ul>
+            <li>
+              <strong>Trabajo por layers de distinto color:</strong> cada tipo de operación
+              (corte, grabado vectorial, grabado de relleno, marcas de registro) se asigna a
+              una <em>capa</em> de color diferente. Esto permite configurar parámetros de potencia
+              y velocidad específicos para cada operación dentro del software de control.
+            </li>
+            <li>
+              <strong>Una sola línea por corte:</strong> las geometrías de corte deben dibujarse
+              como <em>líneas simples (hairline)</em>, sin duplicados ni contornos superpuestos.
+              Líneas duplicadas provocan que el láser pase dos veces, generando sobrecorte,
+              quemado excesivo o pérdida de precisión.
+            </li>
+            <li>
+              <strong>Sin rellenos innecesarios:</strong> los objetos deben definirse como
+              curvas vectoriales. Los rellenos sólidos se reservan para grabado de áreas, no
+              para corte.
+            </li>
+            <li>
+              <strong>Formato de archivo:</strong> en este curso se utilizará el formato
+              <code>.fbx</code> como estándar de intercambio, exportando desde el software
+              de CAD o modelado hacia el flujo de trabajo del laboratorio, donde se gestionan
+              las capas de color y el orden de corte.
+            </li>
+          </ul>
+
+          <div class="resaltado">
+            Antes de enviar tu archivo a corte, revisa que no existan líneas abiertas,
+            piezas sueltas sin sentido y que las medidas estén en milímetros. Los errores
+            en el archivo se traducen directamente en errores en el material.
+          </div>
+        </div>
+
+        <div class="media-box">
+          <img src="https://raw.githubusercontent.com/iroelh/manufacturadigital/refs/heads/main/EAGLE.png"
+               alt="Ejemplo de archivo vectorial para corte láser de CO₂">
+          <div class="media-caption">
+            Ejemplo de archivo vectorial preparado para corte láser de CO₂.
+            Cada elemento puede organizarse en capas de color según el tipo de operación.
+          </div>
+        </div>
+      </div>
+
+      <h3>Video demostrativo de corte láser de CO₂</h3>
+      <div class="video-link-card">
+        <a class="video-link-thumbnail"
+           href="https://www.youtube.com/watch?v=a-6I4l7K-aM"
+           target="_blank" rel="noopener">
+          <img src="https://img.youtube.com/vi/a-6I4l7K-aM/hqdefault.jpg"
+               alt="Demostración de corte láser de CO₂">
+          <div class="video-link-play"></div>
+        </a>
+        <div class="video-link-body">
+          <h4>Corte láser de CO₂ en materiales no metálicos</h4>
+          <p>
+            El video muestra el comportamiento del haz de láser, el movimiento del
+            cabezal y ejemplos de parámetros típicos de corte y grabado.
+          </p>
+          <a class="video-link-button"
+             href="https://www.youtube.com/watch?v=a-6I4l7K-aM"
+             target="_blank" rel="noopener">
+            Ver en YouTube
+          </a>
+        </div>
+      </div>
+      <p class="nota">
+        El video se consulta directamente en la plataforma de YouTube. En clase se discuten
+        los parámetros de potencia, velocidad y frecuencia según material y espesor.
+      </p>
+    </section>
+
+    <!-- ROUTER CNC 2.5 EJES -->
+    <section class="card">
+      <span class="badge">Tecnología CNC</span>
+      <h2>Router CNC de 2.5 ejes</h2>
+      <p>
+        El <strong>router CNC de 2.5 ejes</strong> es una máquina que utiliza fresas rotatorias
+        de alta velocidad para cortar, ranurar y vaciar materiales, generalmente en forma de
+        tableros o placas. El término “2.5 ejes” indica que la máquina trabaja principalmente
+        en los ejes X e Y, mientras controla el eje Z de forma incremental (profundidades
+        definidas por pasadas, más que superficies 3D completas como en un 3 ejes continuo).
+      </p>
+      <p>
+        Con un router CNC se pueden realizar operaciones como:
+      </p>
+      <ul>
+        <li>Cortes de contorno en madera, MDF o plásticos técnicos.</li>
+        <li>Ranuras, encastres y ensambles tipo caja–espiga o finger joints.</li>
+        <li>Vaciados parciales para alojar herrajes, componentes electrónicos, etc.</li>
+        <li>Texturizados superficiales y patrones repetitivos en paneles.</li>
+      </ul>
+
+      <div class="grid-2">
+        <div>
+          <h3>Preparación de archivos y generación de Código G</h3>
+          <p>
+            A diferencia del láser, el router CNC trabaja con <strong>trayectorias de herramienta
+            (toolpaths)</strong> más complejas, que deben calcularse tomando en cuenta el diámetro
+            de la fresa, la profundidad de corte y la estrategia de desbaste.
+          </p>
+          <p>
+            En este curso, el flujo de trabajo propuesto es:
+          </p>
+          <ul>
+            <li>
+              Modelar la pieza en un software de CAD 3D (por ejemplo, una estructura, un mueble
+              o un panel).
+            </li>
+            <li>
+              Importar el modelo a <strong>Fusion 360</strong> y cambiar a su entorno de
+              <em>Manufacturing</em> (CAM).
+            </li>
+            <li>
+              Definir el <strong>stock</strong> (dimensiones reales del tablero), el sistema de
+              coordenadas y el punto de origen de la máquina.
+            </li>
+            <li>
+              Crear las operaciones de corte (2D contour, pocket, slot, drilling, etc.), eligiendo
+              la fresa adecuada, profundidad por pasada y avances.
+            </li>
+            <li>
+              Simular los recorridos para detectar colisiones, movimientos inútiles o zonas sin
+              mecanizar.
+            </li>
+            <li>
+              <strong>Postprocesar</strong> para generar el <strong>Código G</strong> compatible
+              con el router del laboratorio.
+            </li>
+          </ul>
+          <div class="resaltado">
+            El Código G es el “idioma” que entiende la máquina. Fusion 360 actúa como traductor:
+            recibe la geometría, calcula las trayectorias y exporta un archivo legible para el
+            router CNC específico del laboratorio.
+          </div>
+        </div>
+
+        <div class="media-box">
+          <div class="video-link-card">
+            <a class="video-link-thumbnail"
+               href="https://www.youtube.com/watch?v=pqH5_ijTfOg"
+               target="_blank" rel="noopener">
+              <img src="https://img.youtube.com/vi/pqH5_ijTfOg/hqdefault.jpg"
+                   alt="Ejemplo de operación en router CNC de 2.5 ejes">
+              <div class="video-link-play"></div>
+            </a>
+            <div class="video-link-body">
+              <h4>Ejemplo de operación en router CNC de 2.5 ejes</h4>
+              <p>
+                El video muestra la sujeción del tablero, la trayectoria de la fresa y
+                el resultado final del corte, útil para visualizar el Código G generado
+                desde Fusion 360.
+              </p>
+              <a class="video-link-button"
+                 href="https://www.youtube.com/watch?v=pqH5_ijTfOg"
+                 target="_blank" rel="noopener">
+                Ver en YouTube
+              </a>
+            </div>
+          </div>
+          <div class="media-caption">
+            En el curso se analizan parámetros como selección de fresa, profundidad por
+            pasada y velocidad de avance, a partir de ejemplos reales de taller.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OTRAS TECNOLOGÍAS SUSTRACTIVAS -->
+    <section class="card">
+      <span class="badge">Panorama</span>
+      <h2>Otras tecnologías de manufactura sustractiva</h2>
+      <p>
+        Además del láser de CO₂ y el router CNC, la manufactura sustractiva incluye una familia
+        amplia de tecnologías, entre ellas:
+      </p>
+      <ul>
+        <li><strong>Tornos CNC</strong> para piezas de revolución (ejes, perillas, bujes).</li>
+        <li><strong>Fresadoras de 3 ejes o más</strong> para moldes y componentes complejos.</li>
+        <li><strong>Centro de maquinado</strong> para series pequeñas y medianas con alta precisión.</li>
+        <li><strong>Corte por chorro de agua (waterjet)</strong> para materiales difíciles
+          de cortar por calor.</li>
+        <li><strong>Corte por plasma o láser de fibra</strong> para láminas metálicas.</li>
+      </ul>
+      <p>
+        En el contexto del Posgrado en Diseño Industrial de la UNAM, el énfasis se coloca en
+        aquellas tecnologías disponibles en los laboratorios, pero siempre con una mirada amplia:
+        el estudiante debe ser capaz de <strong>trasladar sus decisiones de diseño</strong> a
+        distintos procesos sustractivos según el contexto productivo donde intervenga.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Laboratorio de Manufactura Digital · <span>Posgrado en Diseño Industrial</span> · UNAM
+    </p>
+  </footer>
+</body>
+</html>

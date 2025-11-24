@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Manufactura Aditiva – Laboratorio de Manufactura Digital UNAM</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    :root {
+      --azul-unam: #003366;
+      --oro-unam: #ffcc00;
+      --negro: #000000;
+      --gris-fondo: #f4f4f6;
+      --gris-texto: #333333;
+      --azul-suave: #1f4f7f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--gris-fondo);
+      color: var(--gris-texto);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(90deg, var(--azul-unam), var(--azul-suave));
+      color: white;
+      padding: 1.5rem 2rem 1rem;
+      border-bottom: 4px solid var(--oro-unam);
+    }
+
+    .marca-unam { font-size: 1.1rem; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.9; }
+    .titulo-sitio { font-size: 2rem; font-weight: 700; margin-top: .4rem; }
+    .subtitulo-sitio { font-size: 1rem; margin-top: .2rem; opacity: .95; }
+
+    nav { margin-top: 1rem; display: flex; gap: .5rem; flex-wrap: wrap; }
+    nav a {
+      text-decoration: none;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.7);
+      color: white;
+      opacity: .9;
+      transition: .15s;
+      font-size: .95rem;
+    }
+    nav a:hover { background-color: rgba(0,0,0,0.18); opacity: 1; }
+    nav a.activo { background-color: var(--oro-unam); color: black; border-color: var(--oro-unam); font-weight: 600; }
+
+    main { max-width: 1100px; margin: 2.5rem auto; padding: 0 1.5rem 3rem; }
+
+    .card {
+      background-color: white;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border-radius: 1rem;
+      border: 1px solid #dde1e7;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    h1, h2, h3 { color: var(--azul-unam); margin-bottom: .7rem; }
+    h1 { font-size: 1.9rem; }
+    h2 { font-size: 1.6rem; margin-top: .5rem; }
+    h3 { font-size: 1.3rem; }
+
+    p, li { font-size: 1.04rem; }
+    ul { margin-left: 1.3rem; margin-bottom: 1rem; }
+
+    .badge {
+      display: inline-block; padding: .25rem .7rem; margin-bottom: .5rem;
+      background: #e6edf7; border-radius: 999px;
+      font-size: .85rem; font-weight: 600;
+      color: var(--azul-unam); letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    /* Video Cards */
+    .video-card {
+      background-color: #f7f8fb;
+      border: 1px solid #e0e4ec;
+      border-radius: .9rem;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: .8rem;
+    }
+    .video-thumb { border-radius: .8rem; overflow: hidden; position: relative; display: block; }
+    .video-thumb img { width: 100%; }
+    .play { position: absolute; inset: 0; display:flex; align-items:center; justify-content:center; color:white; font-size:3rem; text-shadow:0 0 12px rgba(0,0,0,.8); }
+    .play::before { content: "▶"; }
+
+    .video-btn {
+      padding: .45rem .9rem;
+      border-radius: 999px;
+      text-decoration: none;
+      border: 1px solid var(--azul-unam);
+      color: var(--azul-unam);
+      background: white;
+      font-size: .95rem;
+      font-weight: 600;
+      align-self: flex-start;
+      transition: .15s;
+    }
+    .video-btn:hover { background: var(--azul-unam); color:white; }
+
+    .resaltado {
+      background: #fffbe6;
+      padding: .7rem 1rem;
+      border-left: 4px solid var(--oro-unam);
+      border-radius: .4rem;
+      margin-top: .7rem;
+      font-size: .96rem;
+    }
+
+    footer {
+      text-align:center; padding:2rem 1rem;
+      font-size:.85rem; color:#555;
+    }
+    footer span { font-weight:600; color:var(--azul-unam); }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="marca-unam">Universidad Nacional Autónoma de México · Facultad de Arquitectura</div>
+  <div class="titulo-sitio">Laboratorio de Manufactura Digital</div>
+  <div class="subtitulo-sitio">Posgrado en Diseño Industrial · UNAM</div>
+
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="manufactura-aditiva.html" class="activo">Manufactura Aditiva</a>
+    <a href="manufactura-sustractiva.html">Manufactura Sustractiva</a>
+    <a href="curso-manufactura-digital.pdf" target="_blank">Programa del Curso (PDF)</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- INTRO -->
+  <section class="card">
+    <span class="badge">Fundamentos</span>
+    <h1>Manufactura aditiva</h1>
+
+    <p>
+      La <strong>manufactura aditiva</strong> reúne todas las tecnologías que fabrican objetos
+      añadiendo material capa por capa. A diferencia de la manufactura sustractiva, aquí no se
+      remueve material: se construye desde cero siguiendo coordenadas tridimensionales.
+    </p>
+    <p>
+      Sus principales familias tecnológicas incluyen:
+    </p>
+    <ul>
+      <li><strong>FDM</strong> – Modelado por Deposición Fundida (impresión 3D por filamento).</li>
+      <li><strong>SLA/DLP</strong> – Fotopolimerización por luz láser o proyección (impresoras de resina).</li>
+      <li><strong>SLS</strong> – Sinterizado selectivo por láser (polvo plástico).</li>
+      <li><strong>Binder Jetting</strong> – Inyección de aglutinante sobre polvo.</li>
+      <li><strong>Metal AM</strong> – Tecnologías de metal como DMLS o L-PBF.</li>
+    </ul>
+
+    <p>
+      En el laboratorio del Posgrado en Diseño Industrial trabajamos principalmente con:
+    </p>
+    <ul>
+      <li><strong>Impresión 3D por filamento fundido (FDM)</strong>, usando impresoras Ender 3 Pro.</li>
+      <li><strong>Impresoras de resina (SLA/DLP)</strong>, usando la Anycubic Photon M3 Plus.</li>
+    </ul>
+
+  </section>
+
+  <!-- FDM / ENDER 3 PRO -->
+  <section class="card">
+    <span class="badge">Tecnología FDM</span>
+    <h2>Impresión 3D por filamento fundido (FDM)</h2>
+
+    <p>
+      La tecnología FDM funciona extruyendo un filamento termoplástico que se funde en una boquilla
+      caliente y se deposita capa por capa. Es ideal para prototipos funcionales, elementos
+      estructurales, maquetas y piezas de uso cotidiano.
+    </p>
+
+    <h3>Impresoras disponibles: Ender 3 Pro</h3>
+
+    <ul>
+      <li><strong>Volumen máximo teórico:</strong> 220 × 220 × 250 mm.</li>
+      <li><strong>Volumen recomendado con margen de seguridad (–2 cm):</strong>
+        200 × 200 × 230 mm.  
+        <em>Esto previene colisiones, fallas en el borde y problemas de adhesión.</em>
+      </li>
+      <li><strong>Diámetro de boquilla:</strong> 0.4 mm (estándar).</li>
+      <li><strong>Materiales recomendados:</strong> PLA, PLA+ y PETG (bajo supervisión).</li>
+      <li><strong>Materiales no permitidos:</strong> ABS, Nylon, TPU — por ventilación y riesgos en laboratorio.</li>
+      <li><strong>Formato de archivo:</strong> <code>.STL</code>, modelos sólidos sin caras invertidas.</li>
+      <li><strong>Software de procesado:</strong> Cura (versión estándar del laboratorio).</li>
+    </ul>
+
+    <h3>Procesado en Cura</h3>
+    <p>
+      En Cura se generan las trayectorias de impresión, velocidad, temperatura y soportes. Los
+      parámetros más importantes que configurará el estudiante son:
+    </p>
+
+    <ul>
+      <li><strong>Relleno (Infill):</strong>
+        <ul>
+          <li>10–20%: prototipos, piezas huecas.</li>
+          <li>30–40%: piezas estructurales ligeras.</li>
+          <li>60–100%: componentes resistentes.</li>
+        </ul>
+      </li>
+
+      <li><strong>Tipos de soportes:</strong>
+        <ul>
+          <li><strong>Árbol (Tree Supports):</strong> Ahorra material y evita marcas fuertes.</li>
+          <li><strong>Lineal:</strong> soportes rectos, más robustos.</li>
+          <li><strong>Soportes personalizados:</strong> activados manualmente en zonas críticas.</li>
+        </ul>
+      </li>
+
+      <li><strong>Altura de capa:</strong>
+        <ul>
+          <li>0.12 mm – Alta calidad.</li>
+          <li>0.20 mm – Estándar.</li>
+          <li>0.28 mm – Rápida/Funcional.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="video-card">
+      <a class="video-thumb" href="https://www.youtube.com/watch?v=l1UHEkJKnDc" target="_blank">
+        <img src="https://img.youtube.com/vi/l1UHEkJKnDc/hqdefault.jpg">
+        <div class="play"></div>
+      </a>
+      <h4>Video: Cómo funciona una Ender 3 Pro (FDM)</h4>
+      <p>Demostración del mecanismo FDM, extrusión de filamento y movimiento del eje Z.</p>
+      <a class="video-btn" href="https://www.youtube.com/watch?v=l1UHEkJKnDc" target="_blank">Ver en YouTube</a>
+    </div>
+
+  </section>
+
+  <!-- RESINA -->
+  <section class="card">
+    <span class="badge">Tecnología SLA/DLP</span>
+    <h2>Impresión 3D en resina (fotopolimerización)</h2>
+
+    <p>
+      Las impresoras de resina utilizan luz ultravioleta (láser o pantalla LCD) para curar
+      fotopolímeros líquidos capa por capa. Ofrecen una <strong>resolución muy superior</strong> a FDM:
+      detalles finos, superficies lisas y geometrías complejas con facilidad.
+    </p>
+
+    <h3>Impresora disponible: Anycubic Photon M3 Plus</h3>
+
+    <ul>
+      <li><strong>Tecnología:</strong> DLP/LCD de alta precisión.</li>
+      <li><strong>Volumen de impresión aproximado:</strong> 163 × 102 × 180 mm.</li>
+      <li><strong>Resolución XY:</strong> 34 micras.</li>
+      <li><strong>Formato de archivo:</strong> <code>.STL</code></li>
+      <li><strong>Software de procesado:</strong> Chitubox (versión del laboratorio).</li>
+    </ul>
+
+    <h3>Tipos de resina usadas en el laboratorio</h3>
+
+    <ul>
+      <li><strong>Resina estándar:</strong> balance entre detalle y resistencia general.</li>
+      <li><strong>Resina endurecida:</strong> mayor dureza y resistencia mecánica.</li>
+      <li><strong>Resina casteable:</strong> utilizada para microfundición, joyería y modelos quemables.</li>
+      <li><strong>Resina lavable con agua:</strong> más segura y fácil de limpiar.</li>
+    </ul>
+
+    <h3>Procesado en Chitubox</h3>
+    <ul>
+      <li>Se orienta adecuadamente la pieza para evitar zonas planas pegadas al fondo.</li>
+      <li>Se generan soportes automáticos o manuales según la geometría.</li>
+      <li>Se ajusta la exposición de capa, fuerza de levantamiento y transición de capas.</li>
+      <li>Se revisa la simulación para detectar vacíos, burbujas o cavidades cerradas.</li>
+    </ul>
+
+    <div class="video-card">
+      <a class="video-thumb" href="https://www.youtube.com/watch?v=NrsXGJn-SvA" target="_blank">
+        <img src="https://img.youtube.com/vi/NrsXGJn-SvA/hqdefault.jpg">
+        <div class="play"></div>
+      </a>
+      <h4>Video: Impresión en resina con Anycubic Photon M3 Plus</h4>
+      <p>Demostración del proceso de fotopolimerización, placa ascendente y detalles finos.</p>
+      <a class="video-btn" href="https://www.youtube.com/watch?v=NrsXGJn-SvA" target="_blank">Ver en YouTube</a>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  Laboratorio de Manufactura Digital · <span>Posgrado en Diseño Industrial</span> · UNAM
+</footer>
+
+</body>
+</html>
